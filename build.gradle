@@ -5,7 +5,7 @@ plugins {
 }
 
 group = 'tomato'
-version = '0.3.0'
+version = '0.3.1'
 description = '할 일 게시판 — 클로드 코드 기반 개발 자동화 실습 저장소'
 
 java {
