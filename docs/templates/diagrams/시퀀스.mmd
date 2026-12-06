@@ -1,0 +1,22 @@
+%% 시퀀스 다이어그램 양식 — 기능마다 1개. 복사해서 docs/diagrams/시퀀스-SQ-001.mmd 처럼 SQ ID 를 이름에 넣는다.
+%% 신규 표시(모든 그림 공통) — 이번 개발로 새로 생기는 요소는 표시 이름 끝에 「(신규)」 한 가지로만 적는다. 「(안)」 · :::new 는 쓰지 않는다(3교시 대조가 이 글자로 계획 요소를 가른다)
+%%   예: participant C as 댓글 컨트롤러(신규)
+%%   actor U as 사용자 / participant W as 화면 …      — 생명선. 왼쪽부터 화면 → 컨트롤러(API) → 서비스 → DB
+%%   A->>B: 요청          실선 = 호출
+%%   B-->>A: 응답         점선 = 반환
+%%   alt 조건 … else 조건 … end   분기(오류 · 권한 거부)
+%%   opt 조건 … end               선택 실행
+%% 메시지 글은 인터페이스 정의서의 메서드 · 경로와 같게 쓴다. 정해지지 않은 값은 「미정」.
+sequenceDiagram
+  actor U as 사용자
+  participant W as 화면
+  participant A as API
+  participant D as DB
+  U->>W: 행동
+  W->>A: 메서드 경로
+  A->>D: 조회 · 저장
+  alt 실패 조건
+    A-->>W: 오류
+  else 성공
+    A-->>W: 결과
+  end

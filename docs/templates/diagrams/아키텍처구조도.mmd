@@ -1,0 +1,21 @@
+%% 아키텍처 구조도 양식(C4 컨테이너) — 복사해서 docs/diagrams/아키텍처구조도.mmd 로 쓴다.
+%% 신규 표시(모든 그림 공통) — 이번 개발로 새로 생기는 요소는 표시 이름 끝에 「(신규)」 한 가지로만 적는다. 「(안)」 · :::new 는 쓰지 않는다(3교시 대조가 이 글자로 계획 요소를 가른다)
+%%   예: ContainerDb(db, "데이터베이스(신규)", "SQLite", "…")
+%%   Person(id, "사용자 역할", "하는 일")              — 시스템을 쓰는 사람
+%%   System_Boundary(b, "시스템 이름") { … }          — 이번에 만드는 시스템의 경계
+%%   Container(id, "이름", "기술", "책임")            — 실행 단위(웹 화면 · API 서버 · 배치)
+%%   ContainerDb(id, "이름", "기술", "저장하는 것")    — 데이터베이스
+%%   System_Ext(id, "이름", "연계 방식")              — 경계 밖 외부 시스템(메일 서버 등)
+%%   Rel(from, to, "주고받는 것")                      — 호출 · 데이터 흐름 방향
+%% 배치: 선언 순서대로 한 줄에 2개씩 놓인다. 선이 겹치면 선언 순서를 바꾼다.
+%% 다른 표기(선택): architecture-beta(그룹 · 서비스 아이콘) — 모듈 의존만 그릴 때는 flowchart LR.
+C4Container
+  Person(user, "사용자", "하는 일")
+  System_Boundary(b, "시스템 이름") {
+    Container(web, "웹 화면", "기술", "책임")
+    Container(api, "API 서버", "기술", "책임")
+    ContainerDb(db, "데이터베이스", "기술", "저장하는 것")
+  }
+  Rel(user, web, "사용")
+  Rel(web, api, "HTTP · JSON")
+  Rel(api, db, "읽기 · 쓰기")

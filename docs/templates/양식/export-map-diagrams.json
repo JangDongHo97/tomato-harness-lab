@@ -1,0 +1,9 @@
+{
+  "설명": "다이어그램 대응 — 클래스 설계서를 서식 docx 로 낸다(그림은 md 의 PNG 링크가 그대로 들어간다). export-docs.mjs 가 export-map.json 과 합친다.",
+  "xlsx": [],
+  "docx": {
+    "문서": [
+      { "문서": "docs/design/클래스설계서.md", "선택": true }
+    ]
+  }
+}

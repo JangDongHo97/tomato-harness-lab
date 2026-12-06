@@ -1,0 +1,22 @@
+%% 클래스 다이어그램 양식 — 복사해서 docs/diagrams/클래스.mmd 로 쓴다.
+%% 신규 표시(모든 그림 공통) — 이번 개발로 새로 생기는 요소는 표시 이름 끝에 「(신규)」 한 가지로만 적는다. 「(안)」 · :::new 는 쓰지 않는다(3교시 대조가 이 글자로 계획 요소를 가른다)
+%%   예: class Comment["Comment(신규)"] { … }   — 식별자는 그대로, 표시 이름만 바꾼다
+%%   class 이름 { +타입 속성  +메서드(타입 인자) 반환타입 }   — Java 순서(타입 먼저). 이름 · 타입은 코드와 같은 철자(int · String · List~Task~)
+%%   static 메서드는 끝에 $ — +createTask(String title, String due)$ Task
+%%   A "1" --> "0..*" B : 관계 이름     연관(다중도 포함)
+%%   A "1" *-- "0..*" B : 포함          합성 — B 는 A 없이 존재하지 않는다
+%%   A "1" o-- "0..*" B : 묶음          집약
+%%   A ..> B : 사용                      의존(서비스 → 엔티티)
+%%   A <|-- B                            상속
+%% 클래스 설계서의 클래스 목록 표와 이름을 맞춘다.
+classDiagram
+  direction LR
+  class Entity {
+    +int id
+    +String name
+    +method(String arg) boolean
+  }
+  class Service {
+    +create(String name)$ Entity
+  }
+  Service ..> Entity : 생성

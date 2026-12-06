@@ -1,0 +1,19 @@
+%% ERD 양식 — 복사해서 docs/diagrams/ERD.mmd 로 쓴다.
+%% 신규 표시(모든 그림 공통) — 이번 개발로 새로 생기는 요소는 표시 이름 끝에 「(신규)」 한 가지로만 적는다. 「(안)」 · :::new 는 쓰지 않는다(3교시 대조가 이 글자로 계획 요소를 가른다)
+%%   예: COMMENTS["COMMENTS(신규)"] { … }
+%%   A ||--o{ B : "관계"     1 : 0..N      A ||--|{ B : "관계"   1 : 1..N
+%%   A ||--|| B : "관계"     1 : 1         A }o--o{ B : "관계"   N : M
+%%   엔티티 { 타입 컬럼 PK · FK "설명" }   — 이름 · 타입은 테이블 정의서와 같게
+%% direction LR — 엔티티를 옆으로 놓아 문서 · 슬라이드에 넣기 좋게 한다.
+erDiagram
+  direction LR
+  PARENT ||--o{ CHILD : "관계"
+  PARENT {
+    INTEGER id PK
+    TEXT name
+  }
+  CHILD {
+    INTEGER id PK
+    INTEGER parent_id FK
+    TEXT note "설명"
+  }
