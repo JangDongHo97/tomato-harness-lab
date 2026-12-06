@@ -25,6 +25,11 @@ public final class CommentService {
         return comments.stream().filter(c -> c.taskId() == taskId).toList();
     }
 
+    /** 댓글 삭제 */
+    public static boolean deleteComment(int id) {
+        return comments.removeIf(c -> c.id() == id);
+    }
+
     /** 테스트용 — 댓글을 비운다 */
     public static void resetComments() {
         comments.clear();
