@@ -1,2 +1,1 @@
 task_id,method,start,end,edits,tests_pass,cost_usd,note
-1-4,claude-code,20:20,20:26,0,true,1.17,시험
