@@ -20,7 +20,7 @@ public final class TaskService {
         if (!(title instanceof String text) || text.length() < 1 || text.length() > 100) {
             throw new ValidationError("제목은 1~100자여야 합니다");
         }
-        Task task = new Task(nextId++, text, due, "todo");
+        Task task = new Task(nextId++, text.trim(), due, "todo");
         tasks.add(task);
         return task;
     }
