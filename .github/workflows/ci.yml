@@ -1,0 +1,42 @@
+# CI — API 키 · 시크릿 없이 컴파일과 테스트만 돌린다.
+# 대상: Git Flow 상시 브랜치(develop · main) 로 들어오는 PR 과 push
+# (Git Flow — feature → develop PR, main · develop 직접 커밋 금지. 팀 규칙 원본은 키트가 넣는 docs/conventions/git.md)
+# 화면(web · Node)은 테스트 대상이 아니라 Node 를 설치하지 않는다.
+name: CI
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: 컴파일 · 테스트
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v4
+
+      - name: Java 21 설치
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Gradle 설치 · 캐시
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: 컴파일
+        run: ./gradlew compileJava compileTestJava
+
+      - name: 테스트
+        run: ./gradlew test
