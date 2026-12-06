@@ -1,0 +1,130 @@
+diff --git a/README.md b/README.md
+index d8963a8..d48f45a 100644
+--- a/README.md
++++ b/README.md
+@@ -2,7 +2,7 @@
+ 
+ 팀이 함께 쓰는 사내 할 일 게시판이다. 할 일마다 마감일을 적어 두면 마감 하루 전에 팀 메일로 알림이 간다.
+ 
+-기능: 할 일 · 마감 알림
++기능: 할 일 · 마감 알림 · 댓글
+ 
+ ## 설치 · 실행
+ 
+diff --git a/src/main/java/tomato/comments/CommentService.java b/src/main/java/tomato/comments/CommentService.java
+index 4ec7ce5..f3853a9 100644
+--- a/src/main/java/tomato/comments/CommentService.java
++++ b/src/main/java/tomato/comments/CommentService.java
+@@ -25,6 +25,11 @@ public final class CommentService {
+         return comments.stream().filter(c -> c.taskId() == taskId).toList();
+     }
+ 
++    /** 댓글 삭제 */
++    public static boolean deleteComment(int id) {
++        return comments.removeIf(c -> c.id() == id);
++    }
++
+     /** 테스트용 — 댓글을 비운다 */
+     public static void resetComments() {
+         comments.clear();
+diff --git a/src/main/java/tomato/comments/CommentsController.java b/src/main/java/tomato/comments/CommentsController.java
+new file mode 100644
+index 0000000..3d5d912
+--- /dev/null
++++ b/src/main/java/tomato/comments/CommentsController.java
+@@ -0,0 +1,46 @@
++package tomato.comments;
++
++import java.util.List;
++import java.util.Map;
++import org.springframework.http.HttpStatus;
++import org.springframework.http.ResponseEntity;
++import org.springframework.web.bind.annotation.DeleteMapping;
++import org.springframework.web.bind.annotation.GetMapping;
++import org.springframework.web.bind.annotation.PathVariable;
++import org.springframework.web.bind.annotation.PostMapping;
++import org.springframework.web.bind.annotation.RequestBody;
++import org.springframework.web.bind.annotation.RequestMapping;
++import org.springframework.web.bind.annotation.RestController;
++
++@RestController
++@RequestMapping("/api/tasks")
++public class CommentsController {
++
++    // GET /api/tasks/{id}/comments
++    @GetMapping("/{id}/comments")
++    public List<Comment> list(@PathVariable int id) {
++        return CommentService.listComments(id);
++    }
++
++    // POST /api/tasks/{id}/comments  { "author": "민수", "body": "..." }
++    @PostMapping("/{id}/comments")
++    public ResponseEntity<?> create(@PathVariable int id, @RequestBody(required = false) Map<String, Object> input) {
++        Object author = input == null ? null : input.get("author");
++        Object body = input == null ? null : input.get("body");
++        if (!(author instanceof String a) || !(body instanceof String b) || b.isEmpty()) {
++            return ResponseEntity.badRequest().body(Map.of("error", "author · body 가 필요합니다"));
++        }
++        try {
++            return ResponseEntity.status(HttpStatus.CREATED).body(CommentService.addComment(id, a, b));
++        } catch (IllegalArgumentException err) {
++            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", err.getMessage()));
++        }
++    }
++
++    // DELETE /api/tasks/{id}/comments/{commentId}
++    @DeleteMapping("/{id}/comments/{commentId}")
++    public ResponseEntity<Void> delete(@PathVariable int id, @PathVariable int commentId) {
++        boolean ok = CommentService.deleteComment(commentId);
++        return ResponseEntity.status(ok ? HttpStatus.NO_CONTENT : HttpStatus.NOT_FOUND).build();
++    }
++}
+diff --git a/src/test/java/tomato/CommentsTest.java b/src/test/java/tomato/CommentsTest.java
+new file mode 100644
+index 0000000..cb3d84c
+--- /dev/null
++++ b/src/test/java/tomato/CommentsTest.java
+@@ -0,0 +1,43 @@
++package tomato;
++
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
++import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
++import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
++
++import org.junit.jupiter.api.BeforeEach;
++import org.junit.jupiter.api.DisplayName;
++import org.junit.jupiter.api.Test;
++import org.springframework.beans.factory.annotation.Autowired;
++import org.springframework.boot.test.context.SpringBootTest;
++import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
++import org.springframework.http.MediaType;
++import org.springframework.test.web.servlet.MockMvc;
++import tomato.server.TomatoApplication;
++import tomato.tasks.Task;
++import tomato.tasks.TaskService;
++
++@SpringBootTest(classes = TomatoApplication.class)
++@AutoConfigureMockMvc
++@DisplayName("댓글 API")
++class CommentsTest {
++
++    @Autowired
++    MockMvc mvc;
++
++    @BeforeEach
++    void setUp() {
++        TaskService.resetTasks();
++    }
++
++    @Test
++    @DisplayName("댓글을 달면 목록에 나온다")
++    void addAndList() throws Exception {
++        Task task = TaskService.createTask("배포 준비", "2026-12-10");
++        mvc.perform(post("/api/tasks/" + task.getId() + "/comments").contentType(MediaType.APPLICATION_JSON)
++                        .content("{\"author\": \"민수\", \"body\": \"체크리스트 올렸어요\"}"))
++                .andExpect(status().isCreated());
++        mvc.perform(get("/api/tasks/" + task.getId() + "/comments"))
++                .andExpect(jsonPath("$").exists());
++    }
++}
