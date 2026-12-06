@@ -1,0 +1,743 @@
+{
+  "success": true,
+  "numTotalTests": 65,
+  "numPassedTests": 65,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "startTime": 1796541553477,
+  "testResults": [
+    {
+      "name": "src/test/java/tomato/ApiTest.java",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "할 일 API"
+          ],
+          "title": "POST /api/tasks 로 저장하고 GET 으로 본다",
+          "fullName": "할 일 API › POST /api/tasks 로 저장하고 GET 으로 본다",
+          "status": "passed",
+          "duration": 641,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "할 일 API"
+          ],
+          "title": "없는 상태 값이면 400",
+          "fullName": "할 일 API › 없는 상태 값이면 400",
+          "status": "passed",
+          "duration": 7,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "src/test/java/tomato/DueTest.java",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "기한 지남",
+            "기한 지남 — 마감일 당일 경계"
+          ],
+          "title": "마감일 다음 날 00:00 부터 기한 지남이다",
+          "fullName": "기한 지남 › 기한 지남 — 마감일 당일 경계 › 마감일 다음 날 00:00 부터 기한 지남이다",
+          "status": "passed",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "기한 지남",
+            "기한 지남 — 마감일 당일 경계"
+          ],
+          "title": "마감일 전날 23:59 는 기한 지남이 아니다",
+          "fullName": "기한 지남 › 기한 지남 — 마감일 당일 경계 › 마감일 전날 23:59 는 기한 지남이 아니다",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "기한 지남",
+            "기한 지남 — 마감일 당일 경계"
+          ],
+          "title": "마감일 당일 00:00 은 기한 지남이 아니다",
+          "fullName": "기한 지남 › 기한 지남 — 마감일 당일 경계 › 마감일 당일 00:00 은 기한 지남이 아니다",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "기한 지남",
+            "기한 지남 — 마감일 당일 경계"
+          ],
+          "title": "마감일 당일 09:00 은 기한 지남이 아니다",
+          "fullName": "기한 지남 › 기한 지남 — 마감일 당일 경계 › 마감일 당일 09:00 은 기한 지남이 아니다",
+          "status": "passed",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "기한 지남",
+            "기한 지남 — 마감일 당일 경계"
+          ],
+          "title": "마감일 당일 23:59 는 기한 지남이 아니다",
+          "fullName": "기한 지남 › 기한 지남 — 마감일 당일 경계 › 마감일 당일 23:59 는 기한 지남이 아니다",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "기한 지남"
+          ],
+          "title": "마감일이 어제면 기한 지남",
+          "fullName": "기한 지남 › 마감일이 어제면 기한 지남",
+          "status": "passed",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "기한 지남"
+          ],
+          "title": "마감일이 내일이면 기한 지남이 아니다",
+          "fullName": "기한 지남 › 마감일이 내일이면 기한 지남이 아니다",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "src/test/java/tomato/NotifyApiTest.java",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "GET /api/notify/preview — 마감일 당일 경계"
+          ],
+          "title": "마감일 전날을 미리 보면 기한 지남이 없다",
+          "fullName": "GET /api/notify/preview — 마감일 당일 경계 › 마감일 전날을 미리 보면 기한 지남이 없다",
+          "status": "passed",
+          "duration": 6,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "GET /api/notify/preview — 마감일 당일 경계"
+          ],
+          "title": "마감일 다음 날을 미리 보면 기한 지남 1건",
+          "fullName": "GET /api/notify/preview — 마감일 당일 경계 › 마감일 다음 날을 미리 보면 기한 지남 1건",
+          "status": "passed",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "GET /api/notify/preview — 마감일 당일 경계"
+          ],
+          "title": "마감일 당일을 미리 보면 기한 지남이 없다",
+          "fullName": "GET /api/notify/preview — 마감일 당일 경계 › 마감일 당일을 미리 보면 기한 지남이 없다",
+          "status": "passed",
+          "duration": 2,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "src/test/java/tomato/NotifyTest.java",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "기한 지남 메일",
+            "일일 알림 실행 — 마감일 당일 경계"
+          ],
+          "title": "마감일 전날 아침에 돌리면 기한 지남 메일을 보내지 않는다",
+          "fullName": "기한 지남 메일 › 일일 알림 실행 — 마감일 당일 경계 › 마감일 전날 아침에 돌리면 기한 지남 메일을 보내지 않는다",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "기한 지남 메일",
+            "일일 알림 실행 — 마감일 당일 경계"
+          ],
+          "title": "마감일 다음 날 아침에 돌리면 기한 지남 메일 1통을 보낸다",
+          "fullName": "기한 지남 메일 › 일일 알림 실행 — 마감일 당일 경계 › 마감일 다음 날 아침에 돌리면 기한 지남 메일 1통을 보낸다",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "기한 지남 메일",
+            "일일 알림 실행 — 마감일 당일 경계"
+          ],
+          "title": "마감일 당일 아침에 돌리면 기한 지남 메일을 보내지 않는다",
+          "fullName": "기한 지남 메일 › 일일 알림 실행 — 마감일 당일 경계 › 마감일 당일 아침에 돌리면 기한 지남 메일을 보내지 않는다",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "기한 지남 메일",
+            "기한 지남 메일 — 마감일 당일 경계"
+          ],
+          "title": "마감일 전날 아침에는 기한 지남 메일이 없다",
+          "fullName": "기한 지남 메일 › 기한 지남 메일 — 마감일 당일 경계 › 마감일 전날 아침에는 기한 지남 메일이 없다",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "기한 지남 메일",
+            "기한 지남 메일 — 마감일 당일 경계"
+          ],
+          "title": "마감일 다음 날 아침에는 기한 지남 메일 1통",
+          "fullName": "기한 지남 메일 › 기한 지남 메일 — 마감일 당일 경계 › 마감일 다음 날 아침에는 기한 지남 메일 1통",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "기한 지남 메일",
+            "기한 지남 메일 — 마감일 당일 경계"
+          ],
+          "title": "마감일 당일 아침에는 기한 지남 메일이 없다",
+          "fullName": "기한 지남 메일 › 기한 지남 메일 — 마감일 당일 경계 › 마감일 당일 아침에는 기한 지남 메일이 없다",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "기한 지남 메일"
+          ],
+          "title": "기한이 지난 할 일마다 메일 1통",
+          "fullName": "기한 지남 메일 › 기한이 지난 할 일마다 메일 1통",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "src/test/java/tomato/TaskListTest.java",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "목록 화면 「기한 지남」 표시(overdue) — 마감일 당일 경계"
+          ],
+          "title": "마감일 다음 날 00:00 에 열면 기한 지남이다",
+          "fullName": "목록 화면 「기한 지남」 표시(overdue) — 마감일 당일 경계 › 마감일 다음 날 00:00 에 열면 기한 지남이다",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "목록 화면 「기한 지남」 표시(overdue) — 마감일 당일 경계"
+          ],
+          "title": "마감일 전날 23:59 에 열면 기한 지남이 아니다",
+          "fullName": "목록 화면 「기한 지남」 표시(overdue) — 마감일 당일 경계 › 마감일 전날 23:59 에 열면 기한 지남이 아니다",
+          "status": "passed",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "목록 화면 「기한 지남」 표시(overdue) — 마감일 당일 경계"
+          ],
+          "title": "마감일 당일 09:00 에 열면 기한 지남이 아니다",
+          "fullName": "목록 화면 「기한 지남」 표시(overdue) — 마감일 당일 경계 › 마감일 당일 09:00 에 열면 기한 지남이 아니다",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "목록 화면 「기한 지남」 표시(overdue) — 마감일 당일 경계"
+          ],
+          "title": "마감일 당일 23:59 에 열면 기한 지남이 아니다",
+          "fullName": "목록 화면 「기한 지남」 표시(overdue) — 마감일 당일 경계 › 마감일 당일 23:59 에 열면 기한 지남이 아니다",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "src/test/java/tomato/TasksTest.java",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "할 일"
+          ],
+          "title": "할 일을 저장하면 목록에 나온다",
+          "fullName": "할 일 › 할 일을 저장하면 목록에 나온다",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "할 일"
+          ],
+          "title": "상태를 doing 으로 바꿀 수 있다",
+          "fullName": "할 일 › 상태를 doing 으로 바꿀 수 있다",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "할 일"
+          ],
+          "title": "새 할 일의 상태는 todo 다",
+          "fullName": "할 일 › 새 할 일의 상태는 todo 다",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "src/test/java/tomato/acceptance/TasksAcceptanceTest.java",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "TasksAcceptanceTest",
+            "정상 시나리오"
+          ],
+          "title": "AT-001 제목과 마감일을 넣어 등록하면 201 과 상태 todo 로 등록되고 목록에 나온다",
+          "fullName": "TasksAcceptanceTest › 정상 시나리오 › AT-001 제목과 마감일을 넣어 등록하면 201 과 상태 todo 로 등록되고 목록에 나온다",
+          "status": "passed",
+          "duration": 6,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "TasksAcceptanceTest",
+            "정상 시나리오"
+          ],
+          "title": "AT-002 마감일 없이 등록하면 201 로 등록되고 목록에 나온다",
+          "fullName": "TasksAcceptanceTest › 정상 시나리오 › AT-002 마감일 없이 등록하면 201 로 등록되고 목록에 나온다",
+          "status": "passed",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "TasksAcceptanceTest",
+            "정상 시나리오"
+          ],
+          "title": "AT-003 제목 1자로 등록하면 201 로 등록되고 목록에 나온다",
+          "fullName": "TasksAcceptanceTest › 정상 시나리오 › AT-003 제목 1자로 등록하면 201 로 등록되고 목록에 나온다",
+          "status": "passed",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "TasksAcceptanceTest",
+            "정상 시나리오"
+          ],
+          "title": "AT-004 제목 100자로 등록하면 201 로 등록되고 목록에 100자 제목 그대로 나온다",
+          "fullName": "TasksAcceptanceTest › 정상 시나리오 › AT-004 제목 100자로 등록하면 201 로 등록되고 목록에 100자 제목 그대로 나온다",
+          "status": "passed",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "TasksAcceptanceTest",
+            "정상 시나리오"
+          ],
+          "title": "AT-005 할 일을 doing 으로 바꾸면 200 과 진행 중 상태가 응답과 목록에 나온다",
+          "fullName": "TasksAcceptanceTest › 정상 시나리오 › AT-005 할 일을 doing 으로 바꾸면 200 과 진행 중 상태가 응답과 목록에 나온다",
+          "status": "passed",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "TasksAcceptanceTest",
+            "정상 시나리오"
+          ],
+          "title": "AT-006 할 일을 done 으로 바꾸면 200 과 완료 상태가 응답과 목록에 나온다",
+          "fullName": "TasksAcceptanceTest › 정상 시나리오 › AT-006 할 일을 done 으로 바꾸면 200 과 완료 상태가 응답과 목록에 나온다",
+          "status": "passed",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "TasksAcceptanceTest",
+            "정상 시나리오"
+          ],
+          "title": "AT-007 진행 중인 할 일을 todo 로 되돌리면 200 과 할 일 상태가 응답과 목록에 나온다",
+          "fullName": "TasksAcceptanceTest › 정상 시나리오 › AT-007 진행 중인 할 일을 todo 로 되돌리면 200 과 할 일 상태가 응답과 목록에 나온다",
+          "status": "passed",
+          "duration": 3,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "TasksAcceptanceTest",
+            "거부 시나리오"
+          ],
+          "title": "AT-008 빈 제목으로 등록하면 400 과 오류 안내를 받고 목록은 비어 있다",
+          "fullName": "TasksAcceptanceTest › 거부 시나리오 › AT-008 빈 제목으로 등록하면 400 과 오류 안내를 받고 목록은 비어 있다",
+          "status": "passed",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "TasksAcceptanceTest",
+            "거부 시나리오"
+          ],
+          "title": "AT-009 제목 101자로 등록하면 400 과 오류 안내를 받고 목록은 비어 있다",
+          "fullName": "TasksAcceptanceTest › 거부 시나리오 › AT-009 제목 101자로 등록하면 400 과 오류 안내를 받고 목록은 비어 있다",
+          "status": "passed",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "TasksAcceptanceTest",
+            "거부 시나리오"
+          ],
+          "title": "AT-010 제목 없이 등록하면 400 과 오류 안내를 받고 목록은 비어 있다",
+          "fullName": "TasksAcceptanceTest › 거부 시나리오 › AT-010 제목 없이 등록하면 400 과 오류 안내를 받고 목록은 비어 있다",
+          "status": "passed",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "TasksAcceptanceTest",
+            "거부 시나리오"
+          ],
+          "title": "AT-011 3개에 없는 상태 hold 로 바꾸면 400 과 오류 안내를 받고 상태는 todo 그대로다",
+          "fullName": "TasksAcceptanceTest › 거부 시나리오 › AT-011 3개에 없는 상태 hold 로 바꾸면 400 과 오류 안내를 받고 상태는 todo 그대로다",
+          "status": "passed",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "TasksAcceptanceTest",
+            "거부 시나리오"
+          ],
+          "title": "AT-012 없는 999번 할 일의 상태를 바꾸면 400 과 오류 안내를 받고 있던 할 일은 todo 그대로다",
+          "fullName": "TasksAcceptanceTest › 거부 시나리오 › AT-012 없는 999번 할 일의 상태를 바꾸면 400 과 오류 안내를 받고 있던 할 일은 todo 그대로다",
+          "status": "passed",
+          "duration": 2,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "src/test/java/tomato/integration/StatusChangeTest.java",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "SQ-003 상태 변경 · 상태 변경 메일 발송"
+          ],
+          "title": "IT-001 상태를 바꾸면 200 으로 바뀐 할 일을 주고 상태 변경 메일 1통을 보내며 목록에도 바뀐 상태가 나온다",
+          "fullName": "SQ-003 상태 변경 · 상태 변경 메일 발송 › IT-001 상태를 바꾸면 200 으로 바뀐 할 일을 주고 상태 변경 메일 1통을 보내며 목록에도 바뀐 상태가 나온다",
+          "status": "passed",
+          "duration": 5,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "SQ-003 상태 변경 · 상태 변경 메일 발송"
+          ],
+          "title": "IT-002 상태가 todo · doing · done 이 아니면 400 { error } 이고 상태도 메일도 그대로다",
+          "fullName": "SQ-003 상태 변경 · 상태 변경 메일 발송 › IT-002 상태가 todo · doing · done 이 아니면 400 { error } 이고 상태도 메일도 그대로다",
+          "status": "passed",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "SQ-003 상태 변경 · 상태 변경 메일 발송"
+          ],
+          "title": "IT-003 없는 할 일이면 400 { error } 이고 메일을 보내지 않는다",
+          "fullName": "SQ-003 상태 변경 · 상태 변경 메일 발송 › IT-003 없는 할 일이면 400 { error } 이고 메일을 보내지 않는다",
+          "status": "passed",
+          "duration": 2,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "SQ-003 상태 변경 · 상태 변경 메일 발송"
+          ],
+          "title": "IT-004 지금과 같은 상태로 바꾸면 200 이지만 메일을 보내지 않는다",
+          "fullName": "SQ-003 상태 변경 · 상태 변경 메일 발송 › IT-004 지금과 같은 상태로 바꾸면 200 이지만 메일을 보내지 않는다",
+          "status": "passed",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "SQ-003 상태 변경 · 상태 변경 메일 발송"
+          ],
+          "title": "IT-005 NOTIFY_ENABLED 가 false 면 상태는 바뀌어도 메일을 보내지 않는다",
+          "fullName": "SQ-003 상태 변경 · 상태 변경 메일 발송 › IT-005 NOTIFY_ENABLED 가 false 면 상태는 바뀌어도 메일을 보내지 않는다",
+          "status": "passed",
+          "duration": 2,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "src/test/java/tomato/unit/CreateTaskTest.java",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "createTask — 할 일 저장"
+          ],
+          "title": "UT-001 제목 '가' 50자는 저장되고 반환값의 title 이 입력과 같으며 목록이 1건이다",
+          "fullName": "createTask — 할 일 저장 › UT-001 제목 '가' 50자는 저장되고 반환값의 title 이 입력과 같으며 목록이 1건이다",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "createTask — 할 일 저장"
+          ],
+          "title": "UT-002 제목 '' (0자)는 ValidationError 로 거절되고 목록이 0건이다",
+          "fullName": "createTask — 할 일 저장 › UT-002 제목 '' (0자)는 ValidationError 로 거절되고 목록이 0건이다",
+          "status": "passed",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "createTask — 할 일 저장"
+          ],
+          "title": "UT-003 제목 '가' 150자는 ValidationError 로 거절되고 목록이 0건이다",
+          "fullName": "createTask — 할 일 저장 › UT-003 제목 '가' 150자는 ValidationError 로 거절되고 목록이 0건이다",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "createTask — 할 일 저장"
+          ],
+          "title": "UT-004 제목 '가' 1자는 저장되고 목록이 1건이다",
+          "fullName": "createTask — 할 일 저장 › UT-004 제목 '가' 1자는 저장되고 목록이 1건이다",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "createTask — 할 일 저장"
+          ],
+          "title": "UT-005 제목 '가' 2자는 저장되고 목록이 1건이다",
+          "fullName": "createTask — 할 일 저장 › UT-005 제목 '가' 2자는 저장되고 목록이 1건이다",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "createTask — 할 일 저장"
+          ],
+          "title": "UT-006 제목 '가' 99자는 저장되고 목록이 1건이다",
+          "fullName": "createTask — 할 일 저장 › UT-006 제목 '가' 99자는 저장되고 목록이 1건이다",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "createTask — 할 일 저장"
+          ],
+          "title": "UT-007 제목 '가' 100자는 저장되고 목록이 1건이다",
+          "fullName": "createTask — 할 일 저장 › UT-007 제목 '가' 100자는 저장되고 목록이 1건이다",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "createTask — 할 일 저장"
+          ],
+          "title": "UT-008 제목 '가' 101자는 ValidationError 로 거절되고 목록이 0건이다",
+          "fullName": "createTask — 할 일 저장 › UT-008 제목 '가' 101자는 ValidationError 로 거절되고 목록이 0건이다",
+          "status": "passed",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "createTask — 할 일 저장"
+          ],
+          "title": "UT-009 제목 없이 마감일만 넘기면 ValidationError 로 거절되고 목록이 0건이다 (특성화)",
+          "fullName": "createTask — 할 일 저장 › UT-009 제목 없이 마감일만 넘기면 ValidationError 로 거절되고 목록이 0건이다 (특성화)",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "createTask — 할 일 저장"
+          ],
+          "title": "UT-011 제목 '😀' 51개(length 102)는 ValidationError 로 거절되고 목록이 0건이다 (특성화)",
+          "fullName": "createTask — 할 일 저장 › UT-011 제목 '😀' 51개(length 102)는 ValidationError 로 거절되고 목록이 0건이다 (특성화)",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "createTask — 할 일 저장"
+          ],
+          "title": "UT-012 마감일 '2026-12-10' 은 저장되고 반환값의 due 가 '2026-12-10' 이다",
+          "fullName": "createTask — 할 일 저장 › UT-012 마감일 '2026-12-10' 은 저장되고 반환값의 due 가 '2026-12-10' 이다",
+          "status": "passed",
+          "duration": 1,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "createTask — 할 일 저장"
+          ],
+          "title": "UT-013 마감일 없이 제목만 넘기면 저장되고 반환값의 due 가 null 이다 (특성화)",
+          "fullName": "createTask — 할 일 저장 › UT-013 마감일 없이 제목만 넘기면 저장되고 반환값의 due 가 null 이다 (특성화)",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "createTask — 할 일 저장"
+          ],
+          "title": "UT-014 마감일 '2026/12/10' 은 저장되고 반환값의 due 가 '2026/12/10' 그대로다 (특성화)",
+          "fullName": "createTask — 할 일 저장 › UT-014 마감일 '2026/12/10' 은 저장되고 반환값의 due 가 '2026/12/10' 그대로다 (특성화)",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "createTask — 할 일 저장"
+          ],
+          "title": "UT-015 마감일 '2026-02-30' 은 저장되고 반환값의 due 가 '2026-02-30' 그대로다 (특성화)",
+          "fullName": "createTask — 할 일 저장 › UT-015 마감일 '2026-02-30' 은 저장되고 반환값의 due 가 '2026-02-30' 그대로다 (특성화)",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        }
+      ]
+    },
+    {
+      "name": "src/test/java/tomato/unit/UpdateStatusTest.java",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "ancestorTitles": [
+            "updateStatus — 상태 변경"
+          ],
+          "title": "UT-016 상태를 'todo' 로 바꾸면 반환값의 status 가 'todo' 다",
+          "fullName": "updateStatus — 상태 변경 › UT-016 상태를 'todo' 로 바꾸면 반환값의 status 가 'todo' 다",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "updateStatus — 상태 변경"
+          ],
+          "title": "UT-017 상태를 'doing' 으로 바꾸면 반환값의 status 가 'doing' 이다",
+          "fullName": "updateStatus — 상태 변경 › UT-017 상태를 'doing' 으로 바꾸면 반환값의 status 가 'doing' 이다",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "updateStatus — 상태 변경"
+          ],
+          "title": "UT-018 상태를 'done' 으로 바꾸면 반환값의 status 가 'done' 이다",
+          "fullName": "updateStatus — 상태 변경 › UT-018 상태를 'done' 으로 바꾸면 반환값의 status 가 'done' 이다",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "updateStatus — 상태 변경"
+          ],
+          "title": "UT-019 목록에 없는 상태 'hold' 는 ValidationError 이고 저장된 status 는 'todo' 그대로다 (특성화)",
+          "fullName": "updateStatus — 상태 변경 › UT-019 목록에 없는 상태 'hold' 는 ValidationError 이고 저장된 status 는 'todo' 그대로다 (특성화)",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "updateStatus — 상태 변경"
+          ],
+          "title": "UT-020 없는 id 999 의 상태를 'doing' 으로 바꾸면 ValidationError 다 (특성화)",
+          "fullName": "updateStatus — 상태 변경 › UT-020 없는 id 999 의 상태를 'doing' 으로 바꾸면 ValidationError 다 (특성화)",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "updateStatus — 상태 변경"
+          ],
+          "title": "UT-021 todo 인 할 일을 'doing' 으로 바꾸면 메일 1통을 보낸다 (특성화)",
+          "fullName": "updateStatus — 상태 변경 › UT-021 todo 인 할 일을 'doing' 으로 바꾸면 메일 1통을 보낸다 (특성화)",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "updateStatus — 상태 변경"
+          ],
+          "title": "UT-022 todo 인 할 일을 같은 'todo' 로 바꾸면 메일을 보내지 않는다 (특성화)",
+          "fullName": "updateStatus — 상태 변경 › UT-022 todo 인 할 일을 같은 'todo' 로 바꾸면 메일을 보내지 않는다 (특성화)",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        },
+        {
+          "ancestorTitles": [
+            "updateStatus — 상태 변경"
+          ],
+          "title": "UT-023 'done' 으로 바꾼 뒤 'todo' 로 되돌리면 반환값의 status 가 'todo' 다 (특성화)",
+          "fullName": "updateStatus — 상태 변경 › UT-023 'done' 으로 바꾼 뒤 'todo' 로 되돌리면 반환값의 status 가 'todo' 다 (특성화)",
+          "status": "passed",
+          "duration": 0,
+          "failureMessages": []
+        }
+      ]
+    }
+  ]
+}
