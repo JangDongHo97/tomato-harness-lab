@@ -15,12 +15,17 @@ public final class TaskService {
     private TaskService() {
     }
 
-    /** 할 일 저장 */
+    /** 할 일 저장 — 담당자 없이 */
     public static Task createTask(Object title, String due) {
+        return createTask(title, due, null);
+    }
+
+    /** 할 일 저장 */
+    public static Task createTask(Object title, String due, Integer assigneeId) {
         if (!(title instanceof String text) || text.length() < 1 || text.length() > 100) {
             throw new ValidationError("제목은 1~100자여야 합니다");
         }
-        Task task = new Task(nextId++, text, due, "todo");
+        Task task = new Task(nextId++, text, due, "todo", assigneeId);
         tasks.add(task);
         return task;
     }

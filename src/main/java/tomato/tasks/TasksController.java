@@ -28,7 +28,9 @@ public class TasksController {
     public ResponseEntity<Task> create(@RequestBody(required = false) Map<String, Object> body) {
         Map<String, Object> input = body == null ? Map.of() : body;
         Object due = input.get("due");
-        Task task = TaskService.createTask(input.get("title"), due instanceof String s ? s : null);
+        Object assigneeId = input.get("assigneeId");
+        Task task = TaskService.createTask(input.get("title"), due instanceof String s ? s : null,
+                assigneeId instanceof Integer n ? n : null);
         return ResponseEntity.status(HttpStatus.CREATED).body(task);
     }
 
