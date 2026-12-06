@@ -1,0 +1,23 @@
+%% 아키텍처 구조도(C4 컨테이너) — 할 일 게시판 2차 개발 (근거: docs/analysis/요구사항정의서.md, 저장소 코드)
+%% 이번 개발로 새로 생기는 요소는 표시 이름 끝에 「(신규)」로 적었다. 표시가 없는 것은 지금 코드에 있는 것이다.
+%% 메일은 실제로 나가지 않고 API 서버 안의 메모리 outbox 에 쌓이므로 외부 메일 서버는 그리지 않았다.
+%% 사원 목록을 데이터베이스에 넣는 방법은 미결(Q-04)이라 그리지 않았다.
+C4Container
+  Person(user, "게시판 사용자", "할 일 · 담당자 · 댓글을 다룬다")
+  Person(runner, "알림 실행자", "일일 알림을 수동으로 실행한다")
+  System_Boundary(b, "할 일 게시판") {
+    Container(web, "웹 화면", "React 19 · Vite", "할 일 목록 · 등록 · 상태 변경 · 기한 지남 표시")
+    Container(api, "API 서버", "Spring Boot 4.2 · Java 21", "할 일 · 알림 · 첨부 API, 메일은 메모리 outbox 에 쌓는다")
+    ContainerDb(db, "데이터베이스(신규)", "SQLite", "할 일 · 댓글 · 사원 목록")
+    ContainerDb(uploads, "첨부 파일 폴더", "파일 시스템 data/uploads", "첨부 파일 본문")
+  }
+  Rel(user, web, "사용")
+  Rel(web, api, "HTTP · JSON")
+  Rel(runner, api, "POST /api/notify/run")
+  Rel(api, db, "읽기 · 쓰기")
+  Rel(api, uploads, "파일 쓰기")
+  %% 선 이름이 경계선 · 화살촉과 겹치지 않게 글자 위치만 옮긴다(모양 · 색은 바꾸지 않음)
+  UpdateRelStyle(user, web, $offsetY="-60")
+  UpdateRelStyle(runner, api, $offsetY="-60")
+  UpdateRelStyle(web, api, $offsetX="-45", $offsetY="-20")
+  UpdateRelStyle(api, db, $offsetX="-70")

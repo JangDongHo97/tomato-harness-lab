@@ -1,0 +1,37 @@
+%% 시퀀스 SQ-003 상태 변경 · 상태 변경 메일 발송 (근거: docs/design/기능정의서.md FN-003 · FN-014, TasksController.java · TaskService.java · NotifyService.java · Mailer.java · web/src/App.tsx)
+%% 이번 개발로 새로 생기는 요소는 표시 이름 끝에 「(신규)」로 적었다. 표시가 없는 것은 지금 코드에 있는 것이다.
+%% 지금 화면의 changeStatus 는 응답이 실패인지 확인하지 않고 목록을 다시 불러온다.
+sequenceDiagram
+  actor U as 게시판 사용자
+  participant W as 화면 App
+  participant R as TasksController
+  participant S as TaskService
+  participant D as 데이터베이스(신규)
+  participant N as NotifyService
+  participant M as Mailer
+  U->>W: 상태 선택 칸에서 상태를 고른다
+  W->>R: PATCH /api/tasks/{id}/status { status }
+  R->>S: updateStatus(id, status)
+  alt 상태가 todo · doing · done 이 아님
+    S-->>R: ValidationError 던짐
+    R-->>W: 400 { error } (@ExceptionHandler)
+  else 없는 할 일
+    S->>D: 할 일 조회
+    D-->>S: 없음
+    S-->>R: ValidationError 던짐
+    R-->>W: 400 { error } (@ExceptionHandler)
+  else 성공
+    S->>D: 할 일 조회 뒤 상태 저장
+    D-->>S: 바뀐 할 일
+    opt 상태가 실제로 바뀜
+      S->>N: notifyStatusChange(task, before)
+      opt NOTIFY_ENABLED 가 false 가 아님
+        N->>M: sendMail(Mail)
+      end
+    end
+    S-->>R: Task
+    R-->>W: 200 Task
+  end
+  W->>R: GET /api/tasks
+  R-->>W: 200 TaskView 목록
+  W-->>U: 목록을 다시 표시

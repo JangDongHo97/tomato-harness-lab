@@ -1,0 +1,24 @@
+%% ERD — 할 일 게시판 2차 개발 (근거: docs/design/ERD.md, docs/design/기능정의서.md, Task.java · Comment.java)
+%% 이번 개발로 새로 생기는 요소는 표시 이름 끝에 「(신규)」로 적었다. 표시가 없는 엔티티 · 속성은 지금 코드의 클래스에 있는 것이다(지금은 메모리 목록에 저장).
+%% 속성 이름은 코드의 필드 이름 그대로다. 타입 TBD 는 근거가 없어 미결인 칸이다(설명에 Q 번호).
+%% EMPLOYEE 의 속성은 미결(Q-04)이라 비워 뒀다. EMPLOYEE 와 COMMENT(쓴 사람)의 관계는 미결(Q-05)이라 그리지 않았다.
+erDiagram
+  direction LR
+  EMPLOYEE ||--o{ TASK : "담당한다"
+  TASK ||--o{ COMMENT : "댓글이 달린다"
+  EMPLOYEE["EMPLOYEE(신규)"] {
+  }
+  TASK {
+    INTEGER id PK
+    TEXT title "1~100자"
+    TEXT due "YYYY-MM-DD · 없어도 됨"
+    TEXT status "todo · doing · done"
+    TBD assignee FK "담당자(신규) · 미결 Q-03 · Q-04"
+  }
+  COMMENT {
+    INTEGER id PK
+    INTEGER taskId FK
+    TEXT author "쓴 사람 · 요청 헤더의 사용자 이름"
+    TEXT body
+    TBD deleted "삭제 표시(신규) · 미결 Q-21"
+  }

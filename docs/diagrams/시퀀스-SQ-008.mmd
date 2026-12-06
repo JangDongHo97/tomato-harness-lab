@@ -1,0 +1,29 @@
+%% 시퀀스 SQ-008 일일 알림 메일 발송 — 마감 알림 · 기한 지남 (근거: docs/design/기능정의서.md FN-012 · FN-013, NotifyController.java · NotifyService.java · Mailer.java)
+%% 이번 개발로 새로 생기는 요소는 표시 이름 끝에 「(신규)」로 적었다. 표시가 없는 것은 지금 코드에 있는 것이다.
+%% 알림 흐름은 이번에 바꾸지 않는다. 할 일을 읽는 곳만 메모리 배열에서 데이터베이스로 바뀐다.
+%% 마감 알림을 보내는 날은 코드(마감 당일)와 주석(하루 전)이 달라 미결(Q-11)이다. 메일은 실제로 나가지 않고 메모리 outbox 에 쌓인다.
+sequenceDiagram
+  actor U as 알림 실행자
+  participant R as NotifyController
+  participant N as NotifyService
+  participant S as TaskService
+  participant D as 데이터베이스(신규)
+  participant M as Mailer
+  U->>R: POST /api/notify/run
+  R->>N: runDailyNotify(now)
+  alt NOTIFY_ENABLED 가 false
+    N-->>R: 빈 배열
+    R-->>U: 200 빈 배열
+  else 알림 켜짐
+    N->>S: listTasks()
+    S->>D: 할 일 조회
+    D-->>S: 할 일 목록
+    S-->>N: Task 목록
+    N->>N: buildDueReminders(tasks, now) — 완료가 아니고 마감일이 있는 할 일 (보내는 날 미정)
+    N->>N: buildOverdueNotices(tasks, now) — 완료가 아니고 기한이 지난 할 일
+    loop 메일마다
+      N->>M: sendMail(Mail)
+    end
+    N-->>R: Mail 목록
+    R-->>U: 200 Mail 목록
+  end

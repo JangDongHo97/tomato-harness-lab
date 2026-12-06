@@ -1,0 +1,29 @@
+%% 시퀀스 SQ-002 할 일 목록 조회 · 기한 지남 표시 · 담당자별 거르기 (근거: docs/design/기능정의서.md FN-002 · FN-004 · FN-006, TasksController.java · TaskService.java · TaskView.java · Due.java · web/src/App.tsx)
+%% 이번 개발로 새로 생기는 요소는 표시 이름 끝에 「(신규)」로 적었다. 표시가 없는 것은 지금 코드에 있는 것이다.
+%% 담당자 조건의 이름 assignee 는 설계안(미결 Q-26), 값은 미결(Q-04)이다. 목록 순서는 문서와 코드가 달라 미결(Q-24), 나눠 주기는 미결(Q-23)이다.
+%% 남은 날 수 · 기한 지남은 서버가 TaskView 로 계산해 응답에 넣는다. 화면은 판정하지 않는다.
+sequenceDiagram
+  actor U as 게시판 사용자
+  participant W as 화면 App
+  participant R as TasksController
+  participant S as TaskService
+  participant D as 데이터베이스(신규)
+  participant V as TaskView
+  participant Du as Due
+  U->>W: 화면을 연다
+  opt 담당자를 골랐을 때(신규)
+    U->>W: 담당자 거르기에서 담당자 선택
+  end
+  W->>R: GET /api/tasks (담당자 조건 assignee 는 신규)
+  R->>S: listTasks()
+  S->>D: 할 일 조회 (조건이 있으면 그 담당자만)
+  D-->>S: 할 일 목록
+  S-->>R: Task 목록
+  loop 할 일마다
+    R->>V: TaskView.of(task, now)
+    V->>Du: daysUntilDueOrNull(due, now) · isOverdue(due, now)
+    Du-->>V: 남은 날 수 · 기한 지남 여부
+    V-->>R: TaskView
+  end
+  R-->>W: 200 TaskView 목록 (daysLeft · overdue 포함)
+  W-->>U: 목록 표시 (overdue 가 true 면 「기한 지남」)

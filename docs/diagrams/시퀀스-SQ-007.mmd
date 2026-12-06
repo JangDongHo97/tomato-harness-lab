@@ -1,0 +1,26 @@
+%% 시퀀스 SQ-007 댓글 삭제 (근거: docs/design/기능정의서.md FN-011, docs/design/아키텍처설계서.md 4, 회의록 결정 2)
+%% 이번 개발로 새로 생기는 요소는 표시 이름 끝에 「(신규)」로 적었다. 표시가 없는 것은 지금 코드에 있는 것이다.
+%% 경로 · 메서드 · deleteComment 이름은 설계안이다(미결 Q-26). 사용자 이름 헤더의 이름은 미결(Q-05)이다.
+%% 거부 · 성공 응답의 코드와 본문은 미결(Q-27), 삭제 표시로 저장하는 값은 미결(Q-21)이다.
+sequenceDiagram
+  actor U as 게시판 사용자
+  participant W as 화면 App
+  participant C as CommentsController(신규)
+  participant F as CommentService
+  participant D as 데이터베이스(신규)
+  U->>W: 댓글의 「삭제」
+  W->>C: DELETE /api/tasks/{id}/comments/{commentId} + 사용자 이름 헤더(이름 미정)
+  C->>F: deleteComment(id, author)
+  F->>D: 댓글 조회
+  D-->>F: 댓글
+  alt 헤더의 사용자 이름이 쓴 사람과 다름
+    F-->>C: 거부
+    C-->>W: 거부 응답 (코드 미정)
+    W-->>U: 댓글은 그대로 남는다
+  else 쓴 사람과 같음
+    F->>D: 삭제 표시 저장 (행은 지우지 않음 · 값 미정)
+    D-->>F: 삭제 표시된 댓글
+    F-->>C: 결과
+    C-->>W: 성공 응답 (코드 · 본문 미정)
+    W-->>U: 댓글 목록을 다시 표시
+  end

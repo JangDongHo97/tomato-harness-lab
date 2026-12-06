@@ -1,0 +1,25 @@
+%% 시퀀스 SQ-001 할 일 등록 (근거: docs/design/기능정의서.md FN-001, TasksController.java · TaskService.java · web/src/App.tsx)
+%% 이번 개발로 새로 생기는 요소는 표시 이름 끝에 「(신규)」로 적었다. 표시가 없는 것은 지금 코드에 있는 것이다.
+%% 등록할 때 담당자도 받는지는 미결(Q-03)이라 그리지 않았다. 마감일 형식 검사는 미결(Q-14)이다.
+sequenceDiagram
+  actor U as 게시판 사용자
+  participant W as 화면 App
+  participant R as TasksController
+  participant S as TaskService
+  participant D as 데이터베이스(신규)
+  U->>W: 제목 · 마감일을 넣고 「추가」
+  W->>R: POST /api/tasks { title, due }
+  R->>S: createTask(title, due)
+  alt 제목이 1~100자가 아님
+    S-->>R: ValidationError 던짐
+    R-->>W: 400 { error } (@ExceptionHandler)
+    W-->>U: 오류 문구 표시
+  else 성공
+    S->>D: 할 일 저장 (status 는 todo)
+    D-->>S: 저장한 할 일
+    S-->>R: Task
+    R-->>W: 201 Task
+    W->>R: GET /api/tasks
+    R-->>W: 200 TaskView 목록
+    W-->>U: 입력 칸을 비우고 목록을 다시 표시
+  end

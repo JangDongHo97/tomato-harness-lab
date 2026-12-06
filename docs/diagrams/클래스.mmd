@@ -1,0 +1,106 @@
+%% 클래스 다이어그램 — 할 일 게시판 2차 개발 (근거: docs/design/클래스설계서.md, docs/design/기능정의서.md, src/main/java/tomato/ 의 클래스)
+%% 이번 개발로 새로 생기는 요소는 표시 이름 끝에 「(신규)」로 적었다. 표시가 없는 것은 지금 코드에 있는 것이다.
+%% 서비스 · 판정 클래스(TaskService · CommentService · NotifyService · Mailer · Due)는 static 메서드만 가진다. 웹 화면 App 은 React 컴포넌트다.
+%% 새 속성(Task.assignee · Comment.deleted)은 괄호를 쓰면 메서드 칸으로 그려지므로 속성에는 이름만 적고 note 에 「(신규)」를 적었다.
+%% 새 메서드 이름(updateAssignee · deleteComment · listEmployees)은 설계안이다(미결 Q-26). 타입 「미정」은 근거가 없어 미결인 칸이다.
+%% Employee 의 속성은 미결(Q-04), 사원 목록 · 데이터베이스 접근의 패키지는 미결(Q-19)이라 비워 뒀다.
+classDiagram
+  direction LR
+  class Task {
+    +int id
+    +String title
+    +String due
+    +String status
+    +미정 assignee
+  }
+  note for Task "assignee(신규) · 미결 Q-03 · Q-04"
+  class TaskView {
+    +int id
+    +String due
+    +Integer daysLeft
+    +boolean overdue
+    +of(task, now) TaskView
+  }
+  class ValidationError
+  class TaskService {
+    +createTask(title, due) Task
+    +updateStatus(id, status) Task
+    +getTask(id) Task
+    +listTasks() List~Task~
+    +resetTasks() void
+    +updateAssignee(id, assignee) Task (신규)
+  }
+  class Due {
+    +toDateString(date) String
+    +parseDate(value) LocalDateTime
+    +daysUntilDueOrNull(due, now) Integer
+    +isOverdue(due, now) boolean
+  }
+  class TasksController
+  class Comment {
+    +int id
+    +int taskId
+    +String author
+    +String body
+    +미정 deleted
+  }
+  note for Comment "deleted(신규) · 미결 Q-21"
+  class CommentService {
+    +addComment(taskId, author, body) Comment
+    +listComments(taskId) List~Comment~
+    +deleteComment(id, author) 미정 (신규)
+  }
+  class CommentsController["CommentsController(신규)"]
+  class Employee["Employee(신규)"]
+  class employees["사원 목록(신규)"] {
+    +listEmployees() List~Employee~ (신규)
+  }
+  class database["데이터베이스 접근(신규)"]
+  class Mail {
+    +String to
+    +String subject
+    +String body
+  }
+  class NotifyService {
+    +notifyEnabled() boolean
+    +shouldRemind(task, now) boolean
+    +buildDueReminders(tasks, now) List~Mail~
+    +buildOverdueNotices(tasks, now) List~Mail~
+    +runDailyNotify(now) List~Mail~
+    +notifyStatusChange(task, before) void
+  }
+  class Mailer {
+    +mailConfig() MailConfig
+    +sendMail(mail) void
+    +sentMails() List~Mail~
+    +clearOutbox() void
+  }
+  class NotifyController
+  class TomatoApplication {
+    +main(args) void
+  }
+  class App
+
+  Comment "0..*" --> "1" Task : taskId
+  Task "0..*" --> "1" Employee : assignee
+  TaskService ..> Task : 저장 · 조회
+  TaskService ..> ValidationError : 입력 오류
+  TaskService ..> NotifyService : notifyStatusChange
+  TaskService ..> employees : 담당자 확인
+  TaskService ..> database : 읽기 · 쓰기
+  TasksController ..> TaskService : 호출
+  TasksController ..> TaskView : 목록 응답
+  TaskView ..> Due : 마감일 판정
+  CommentService ..> Comment : 저장 · 조회
+  CommentService ..> TaskService : getTask
+  CommentService ..> database : 읽기 · 쓰기
+  CommentsController ..> CommentService : 호출
+  employees ..> Employee : 조회
+  employees ..> database : 읽기 · 쓰기
+  NotifyService ..> TaskService : listTasks
+  NotifyService ..> Due : 마감일 판정
+  NotifyService ..> Mailer : sendMail
+  Mailer ..> Mail : outbox
+  NotifyController ..> NotifyService : 호출
+  TomatoApplication ..> Mailer : consoleEnabled
+  App ..> TasksController : GET /api/tasks
