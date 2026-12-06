@@ -10,15 +10,8 @@ import java.util.List;
 
 public final class UploadService {
 
-    private static final Path UPLOAD_DIR = Path.of("data", "uploads");
-
-    static {
-        try {
-            Files.createDirectories(UPLOAD_DIR);
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
-    }
+    // 저장 경로는 환경 변수로 받는다. 폴더는 배포 스크립트가 만든다.
+    private static final Path UPLOAD_DIR = Path.of(System.getenv().getOrDefault("UPLOAD_DIR", "storage/attachments"));
 
     private static final List<Attachment> attachments = new ArrayList<>();
 
