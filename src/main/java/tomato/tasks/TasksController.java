@@ -18,8 +18,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/tasks")
 public class TasksController {
 
-    private static final int TITLE_MAX = 100;
-
     @GetMapping
     public List<TaskView> list() {
         LocalDateTime now = LocalDateTime.now();
@@ -29,10 +27,6 @@ public class TasksController {
     @PostMapping
     public ResponseEntity<Task> create(@RequestBody(required = false) Map<String, Object> body) {
         Map<String, Object> input = body == null ? Map.of() : body;
-        // 서비스까지 가기 전에 컨트롤러에서 먼저 거른다
-        if (!(input.get("title") instanceof String t) || t.length() >= TITLE_MAX) {
-            throw new ValidationError("제목은 1~" + TITLE_MAX + "자여야 합니다");
-        }
         Object due = input.get("due");
         Task task = TaskService.createTask(input.get("title"), due instanceof String s ? s : null);
         return ResponseEntity.status(HttpStatus.CREATED).body(task);
