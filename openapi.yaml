@@ -1,0 +1,120 @@
+openapi: 3.0.3
+info:
+  title: 할 일 게시판 API
+  version: 0.3.0
+  description: 할 일 게시판의 할 일 API 명세서. 이 파일이 API 의 원본이다.
+servers:
+  - url: http://localhost:3000/api
+paths:
+  /tasks:
+    get:
+      summary: 할 일 목록
+      description: |
+        모든 할 일을 반환한다.
+        마감일(due) 오름차순으로 정렬해 반환한다. 마감일이 없는 할 일은 맨 뒤.
+      responses:
+        '200':
+          description: 할 일 목록
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Task'
+    post:
+      summary: 할 일 저장
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewTask'
+      responses:
+        '201':
+          description: 저장한 할 일
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '400':
+          description: 입력 오류 (제목 길이 등)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /tasks/{id}/status:
+    patch:
+      summary: 상태 변경
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [status]
+              properties:
+                status:
+                  $ref: '#/components/schemas/Status'
+      responses:
+        '200':
+          description: 바뀐 할 일
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Task'
+        '400':
+          description: 없는 상태 값 · 없는 할 일
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Status:
+      type: string
+      enum: [todo, doing, done]
+      description: todo(할 일) · doing(진행 중) · done(완료)
+    NewTask:
+      type: object
+      required: [title]
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 100
+        due:
+          type: string
+          format: date
+          description: 마감일 YYYY-MM-DD. 없으면 마감일 없는 할 일
+    Task:
+      type: object
+      required: [id, title, status]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+          minLength: 1
+          maxLength: 100
+        due:
+          type: string
+          format: date
+        status:
+          $ref: '#/components/schemas/Status'
+        daysLeft:
+          type: integer
+          description: 오늘부터 마감일까지 남은 날 수(내일 1 · 오늘 0 · 어제 -1). GET /tasks 응답에만 있고, 마감일이 없으면 빠진다
+        overdue:
+          type: boolean
+          description: 「기한 지남」 여부 — 마감일이 있고 완료가 아니며 마감일이 지났으면 true. GET /tasks 응답에만 있다. 마감 알림 메일과 같은 판정을 쓴다
+    Error:
+      type: object
+      properties:
+        error:
+          type: string

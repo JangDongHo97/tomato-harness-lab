@@ -1,0 +1,20 @@
+{
+  "name": "tomato-harness-lab",
+  "version": "0.3.0",
+  "private": true,
+  "description": "할 일 게시판 — 클로드 코드 기반 개발 자동화 실습 저장소",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "vite --config web/vite.config.ts",
+    "build:web": "vite build --config web/vite.config.ts"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.1"
+  }
+}

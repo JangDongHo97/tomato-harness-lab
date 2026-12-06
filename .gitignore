@@ -1,0 +1,10 @@
+node_modules/
+web/dist/
+data/
+storage/
+.DS_Store
+.moai/
+.claude/settings.local.json
+build/
+.gradle/
+logs/
