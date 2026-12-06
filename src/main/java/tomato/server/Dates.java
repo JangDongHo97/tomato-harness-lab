@@ -1,6 +1,7 @@
 package tomato.server;
 
 import java.time.LocalDateTime;
+import tomato.tasks.Due;
 
 public final class Dates {
 
@@ -9,7 +10,6 @@ public final class Dates {
 
     /** 오늘에서 n 일 뒤 날짜 문자열 (시드 데이터용) */
     public static String addDaysString(LocalDateTime now, int n) {
-        LocalDateTime d = now.plusDays(n);
-        return String.format("%04d-%02d-%02d", d.getYear(), d.getMonthValue(), d.getDayOfMonth());
+        return Due.toDateString(now.plusDays(n));
     }
 }

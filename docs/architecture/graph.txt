@@ -1,0 +1,12 @@
+의존 (모듈 → 의존하는 모듈)
+comments → tasks
+files → (없음)
+notify → tasks
+tasks → notify
+
+순환 1: notify → tasks → notify
+
+근거 (import 문 위치 — 파일:줄)
+comments → tasks  src/main/java/tomato/comments/CommentService.java:5
+notify → tasks  src/main/java/tomato/notify/NotifyController.java:12, src/main/java/tomato/notify/NotifyController.java:13, src/main/java/tomato/notify/NotifyController.java:14, src/main/java/tomato/notify/NotifyService.java:6, src/main/java/tomato/notify/NotifyService.java:7, src/main/java/tomato/notify/NotifyService.java:8
+tasks → notify  src/main/java/tomato/tasks/TaskService.java:5

@@ -51,10 +51,13 @@ npm run dev      # API http://localhost:3000 · 화면 http://localhost:5173
 | notify | 마감 알림 · 기한 지남 · 상태 변경 메일 |
 | comments | 할 일 댓글 |
 
-의존 방향:
+의존 방향 (`bash .claude/skills/arch-map/scripts/graph.sh` 출력 줄 그대로):
 
-- tasks → notify (상태가 바뀌면 알림)
-- comments → tasks (댓글을 달 할 일 확인)
-- comments → notify (댓글 알림)
+```
+comments → tasks
+files → (없음)
+notify → tasks
+tasks → notify
 
-notify 는 tasks 를 import 하지 않는다. 알림에 필요한 할 일 정보는 tasks 가 넘겨준다.
+순환 1: notify → tasks → notify
+```
